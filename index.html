@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Taberna del Mar</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: #fdf6ec;
+      color: #2c2c2c;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+      color: white;
+      text-align: center;
+      padding: 40px 20px 30px;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 60%);
+    }
+    .logo {
+      font-size: 2.6rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+    .logo span { color: #e8b86d; }
+    .tagline {
+      font-size: 0.9rem;
+      color: #a0b4c8;
+      margin-top: 6px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: #e8b86d;
+      margin: 14px auto;
+    }
+
+    /* NAV TABS */
+    nav {
+      display: flex;
+      overflow-x: auto;
+      background: #fff;
+      border-bottom: 2px solid #e8b86d;
+      scrollbar-width: none;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav a {
+      flex: 0 0 auto;
+      padding: 14px 22px;
+      text-decoration: none;
+      color: #666;
+      font-size: 0.85rem;
+      font-family: sans-serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    nav a:hover, nav a.active {
+      color: #c8860a;
+      border-bottom: 3px solid #e8b86d;
+    }
+
+    /* MAIN */
+    main { max-width: 720px; margin: 0 auto; padding: 10px 16px 60px; }
+
+    /* SECTION */
+    .section { margin-top: 36px; }
+    .section-title {
+      font-size: 1.4rem;
+      color: #1a1a2e;
+      border-left: 4px solid #e8b86d;
+      padding-left: 12px;
+      margin-bottom: 18px;
+    }
+    .section-subtitle {
+      font-size: 0.8rem;
+      color: #888;
+      font-family: sans-serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      padding-left: 16px;
+    }
+
+    /* ITEM */
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .item:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,0.1); }
+    .item-info { flex: 1; }
+    .item-name {
+      font-size: 1rem;
+      font-weight: bold;
+      color: #1a1a2e;
+    }
+    .item-desc {
+      font-size: 0.82rem;
+      color: #888;
+      margin-top: 4px;
+      font-family: sans-serif;
+      line-height: 1.4;
+    }
+    .item-tags { margin-top: 6px; }
+    .tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 10px;
+      font-family: sans-serif;
+      margin-right: 4px;
+    }
+    .tag-new { background: #fff3cd; color: #856404; }
+    .tag-popular { background: #fde8e8; color: #9b1c1c; }
+    .tag-veg { background: #d1fae5; color: #065f46; }
+    .tag-spicy { background: #fee2e2; color: #b91c1c; }
+    .item-price {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #c8860a;
+      margin-left: 16px;
+      white-space: nowrap;
+    }
+
+    /* FEATURED */
+    .item.featured {
+      border: 1px solid #e8b86d;
+      background: linear-gradient(135deg, #fffdf7, #fff9ee);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      background: #1a1a2e;
+      color: #a0b4c8;
+      font-size: 0.8rem;
+      font-family: sans-serif;
+    }
+    footer .phone { color: #e8b86d; font-size: 1rem; margin-top: 6px; }
+    footer .hours { margin-top: 10px; line-height: 1.8; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">La Taberna <span>del Mar</span></div>
+  <div class="divider"></div>
+  <div class="tagline">Cocina tradicional · Desde 1987</div>
+</header>
+
+<nav>
+  <a href="#entrantes" class="active">Entrantes</a>
+  <a href="#pescados">Pescados</a>
+  <a href="#carnes">Carnes</a>
+  <a href="#pastas">Pastas</a>
+  <a href="#postres">Postres</a>
+  <a href="#bebidas">Bebidas</a>
+</nav>
+
+<main>
+
+  <!-- ENTRANTES -->
+  <div class="section" id="entrantes">
+    <div class="section-title">Entrantes</div>
+    <div class="section-subtitle">Para compartir</div>
+
+    <div class="item featured">
+      <div class="item-info">
+        <div class="item-name">Gambas al ajillo</div>
+        <div class="item-desc">Gambas frescas salteadas con ajo, guindilla y aceite de oliva virgen extra</div>
+        <div class="item-tags"><span class="tag tag-popular">⭐ Popular</span></div>
+      </div>
+      <div class="item-price">12,50 €</div>
+    </div>
+
+    <div class="item">
+      <div class="item-info">
+        <div class="item-name">Croquetas de la casa</div>
+        <div class="item-desc">Rellenas de jamón ibérico y bechamel cremosa. Ración de 6 unidades</div>
+        <div class="item-tags"><span class="tag tag-popular">⭐ Popular</span></div>
+      </div>
+      <div class="item-price">8,00 €</div>
+    </div>
+
+    <div class="item">
+      <div class="item-info">
+        <div class="item-name">Ensalada de la huerta</div>
+        <div class="item-desc">Tomate, pepino, cebolla, aceitunas y queso fresco con vinagreta de mostaza</div>
+        <div class="item-tags"><span class="tag tag-veg">🌱 Vegetariano</span></div>
+      </div>
+      <div class="item-price">7,50 €</div>
+    </div>
+
+    <div class="item">
+      <div class="item-info">
+        <div class="item-name">Tabla de embutidos ibéricos</div>
+        <div class="item-desc">Jamón, lomo, chorizo y salchichón ibérico con pan de cristal y tomate</div>
+      </div>
+      <div class="item-price">16,00 €</div>
+    </div>
+  </div>
+
+  <!-- PESCADOS -->
+  <div class="section" id="pescados">
+    <div class="section-title">Pescados y Mariscos</div>
+    <div class="section-subtitle">Del mar a tu mesa</div>
+
+    <div class="item featured">
+      <div class="item-info">
+        <div class="item-name">Lubina a la sal</div>
+        <div class="item-desc">Lubina entera cocinada en costra de sal marina, con guarnición de patatas y verduras</div>
+        <div class="item-tags"><span class="tag tag-new">✨ Especial del día</span></div>
+      </div>
+      <div class="item-price">22,00 €</div>
+    </div>
+
+    <div class="item">
+      <div class="item-info">
+        <div class="item-name">Merluza en salsa verde</div>
+        <div class="item-desc">Lomos de merluza con almejas, espárragos y salsa de perejil y vino blanco</div>
+        <div class="item-tags"><span class="tag tag-popular">⭐ Popular</span></div>
+      </div>
+      <div class="item-price">18,50 €</div>
+    </div>
+
+    <div class="item">
+      <div class="item-info">
+        <div class="item-name">Calamares a la romana</div>
+        <div class="item-desc">Anillas de calamar fresco rebozadas y fritas, con alioli casero y limón</div>
+      </div>
+      <div class="item-price">13,00 €</div>
+    </div>
+
+    <div class="item">
+      <div class="item-info">
+        <div class="item-name">Paella de mariscos</div>
+        <div class="item-desc">Arroz con gambas, mejillones, almejas, calamar y langostinos. Para 2 personas</div>
+        <div class="item-tags"><span class="tag tag-popular">⭐ Popular</span></div>
+      </div>
+      <div class="item-price">28,00 €</div>
+    </div>
+  </div>
+
+  <!-- CARNES -->
+  <div class="section" id="carnes">
+    <div class="section-title">Carnes</div>
+    <div class="section-subtitle">A la brasa y al horno</div>
+
+    <div class="item featured">
+      <div class="item-info">
+        <div class="item-name">Chuletón de buey</div>
+        <div class="item-desc">700g de chuletón madurado 45 días, a la brasa de carbón con sal en escamas</div>
+        <div class="item-tags"><span class="tag tag-new">✨ Premium</span></div>
+      </div>
+      <div class="item-price">34,00 €</div>
+    </div>
+
+    <div class="item">
+      <div class="item-info">
+        <div class="item-name">Pollo asado al romero</div>
+        <div class="item-desc">Medio pollo al horno con patatas panaderas, ajo y hierbas aromáticas</div>
+      </div>
+      <div class="item-price">14,00 €</div>
+    </div>
+
+    <div class="item">
+      <div class="item-info">
+        <div class="item-name">Cordero lechal</div>
+        <div class="item-desc">Pierna de cordero asada lentamente con verduras de temporada y jugo de carne</div>
+        <div class="item-tags"><span class="tag tag-popular">⭐ Popular</span></div>
+      </div>
+      <div class="item-price">24,00 €</div>
+    </div>
+  </div>
+
+  <!-- PASTAS -->
+  <div class="section" id="pastas">
+    <div class="section-title">Pastas y Arroces</div>
+    <div class="section-subtitle">Elaboración propia</div>
+
+    <div class="item">
+      <div class="item-info">
+        <div class="item-name">Fideuà de marisco</div>
+        <div class="item-desc">Fideos con sepia, gambas y caldo casero de pescado. Con alioli</div>
+        <div class="item-tags"><span class="tag tag-popular">⭐ Popular</span></div>
+      </div>
+      <div class="item-price">15,00 €</div>
+    </div>
+
+    <div class="item">
+      <div class="item-info">
+        <div class="item-name">Risotto de setas</div>
+        <div class="item-desc">Arroz cremoso con mezcla de setas de temporada, trufa negra y parmesano</div>
+        <div class="item-tags"><span class="tag tag-veg">🌱 Vegetariano</span><span class="tag tag-new">✨ Nuevo</span></div>
+      </div>
+      <div class="item-price">13,50 €</div>
+    </div>
+  </div>
+
+  <!-- POSTRES -->
+  <div class="section" id="postres">
+    <div class="section-title">Postres</div>
+    <div class="section-subtitle">El dulce final</div>
+
+    <div class="item featured">
+      <div class="item-info">
+        <div class="item-name">Tarta de queso "La Taberna"</div>
+        <div class="item-desc">Nuestra receta secreta. Cremosa por dentro, con coulis de frutos rojos</div>
+        <div class="item-tags"><span class="tag tag-popular">⭐ Imprescindible</span></div>
+      </div>
+      <div class="item-price">6,50 €</div>
+    </div>
+
+    <div class="item">
+      <div class="item-info">
+        <div class="item-name">Crema catalana</div>
+        <div class="item-desc">Receta tradicional con azúcar caramelizado al momento</div>
+      </div>
+      <div class="item-price">5,50 €</div>
+    </div>
+
+    <div class="item">
+      <div class="item-info">
+        <div class="item-name">Coulant de chocolate</div>
+        <div class="item-desc">Bizcocho tibio con interior de chocolate negro fundido y helado de vainilla</div>
+        <div class="item-tags"><span class="tag tag-new">✨ Nuevo</span></div>
+      </div>
+      <div class="item-price">7,00 €</div>
+    </div>
+  </div>
+
+  <!-- BEBIDAS -->
+  <div class="section" id="bebidas">
+    <div class="section-title">Bebidas</div>
+    <div class="section-subtitle">Vinos · Refrescos · Cervezas</div>
+
+    <div class="item">
+      <div class="item-info">
+        <div class="item-name">Vino de la casa</div>
+        <div class="item-desc">Tinto, blanco o rosado. Botella / media botella / copa</div>
+      </div>
+      <div class="item-price">desde 3,50 €</div>
+    </div>
+
+    <div class="item">
+      <div class="item-info">
+        <div class="item-name">Cerveza artesanal</div>
+        <div class="item-desc">Rubia, tostada o IPA. Barril o botella</div>
+      </div>
+      <div class="item-price">3,00 €</div>
+    </div>
+
+    <div class="item">
+      <div class="item-info">
+        <div class="item-name">Refrescos y aguas</div>
+        <div class="item-desc">Coca-Cola, Fanta, Nestea · Agua mineral (con/sin gas)</div>
+      </div>
+      <div class="item-price">2,50 €</div>
+    </div>
+
+    <div class="item">
+      <div class="item-info">
+        <div class="item-name">Café e infusiones</div>
+        <div class="item-desc">Café solo, cortado, con leche · Té, manzanilla, menta</div>
+      </div>
+      <div class="item-price">1,80 €</div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div>La Taberna del Mar</div>
+  <div class="phone">📞 +34 912 345 678</div>
+  <div class="hours">
+    Lunes a Viernes: 13:00 – 16:00 · 20:00 – 23:30<br>
+    Sábados y Domingos: 13:00 – 23:30<br>
+    <em style="color:#6b7a8a">* Precios con IVA incluido</em>
+  </div>
+</footer>
+
+</body>
+</html>
